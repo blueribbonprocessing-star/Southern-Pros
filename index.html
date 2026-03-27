@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Southern Pros – Lawn Care & Landscaping</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:   #F5A800;
+      --gold-dk:#C98A00;
+      --black:  #111111;
+      --dark:   #1a1a1a;
+      --gray:   #2c2c2c;
+      --light:  #f8f6f1;
+      --white:  #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(17,17,17,0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 2rem;
+    }
+
+    nav .nav-logo img {
+      height: 56px;
+      display: block;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav ul a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--gold); }
+
+    nav .nav-cta {
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.55rem 1.4rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    nav .nav-cta:hover { background: var(--gold-dk); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.72) 100%),
+        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=80') center/cover no-repeat;
+      position: relative;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--black));
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 800px; }
+
+    .hero-logo {
+      width: 220px;
+      margin: 0 auto 2rem;
+      filter: drop-shadow(0 4px 24px rgba(0,0,0,0.7));
+    }
+
+    #hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    #hero h1 span { color: var(--gold); }
+
+    #hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.85);
+      max-width: 540px;
+      margin: 0 auto 2.2rem;
+      line-height: 1.7;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.4rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--gold-dk); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-block;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2.2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      margin-left: 1rem;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover { background: var(--gold); color: var(--black); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 1.5rem; }
+
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .section-title span { color: var(--gold); }
+
+    .gold-bar {
+      width: 50px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1rem 0 1.5rem;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--dark); }
+
+    .services-header { text-align: center; margin-bottom: 3rem; }
+    .services-header .gold-bar { margin: 1rem auto 1.5rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--gray);
+      border: 1px solid rgba(245,168,0,0.15);
+      border-radius: 6px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.65;
+    }
+
+    /* ── WHY US ── */
+    #why {
+      background: var(--black);
+      display: flex;
+      align-items: center;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .why-text p {
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .why-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-box {
+      background: var(--gray);
+      border-left: 4px solid var(--gold);
+      border-radius: 4px;
+      padding: 1.4rem 1.2rem;
+    }
+
+    .stat-box .num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-box .label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--dark); text-align: center; }
+
+    #testimonials .section-title { margin-bottom: 0.5rem; }
+    #testimonials .gold-bar { margin: 1rem auto 2.5rem; }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      text-align: left;
+    }
+
+    .testimonial-card {
+      background: var(--gray);
+      border-radius: 6px;
+      padding: 1.8rem;
+      border-top: 3px solid var(--gold);
+    }
+
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.8rem; }
+
+    .testimonial-card p {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+
+    .testimonial-author {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── CONTACT / CTA ── */
+    #contact {
+      background:
+        linear-gradient(135deg, rgba(17,17,17,0.96), rgba(17,17,17,0.96)),
+        url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=70') center/cover no-repeat;
+      text-align: center;
+    }
+
+    #contact .section-label,
+    #contact .section-title { text-align: center; }
+
+    #contact .gold-bar { margin: 1rem auto 1.5rem; }
+
+    #contact p {
+      color: rgba(255,255,255,0.7);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-item .icon {
+      font-size: 1.8rem;
+      color: var(--gold);
+    }
+
+    .contact-item .ci-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .contact-item .ci-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .contact-item a { color: var(--white); text-decoration: none; }
+    .contact-item a:hover { color: var(--gold); }
+
+    .cta-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0a0a;
+      border-top: 2px solid var(--gold);
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    footer img { height: 52px; margin-bottom: 1rem; }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    footer p span { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .why-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .btn-outline { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#hero">
+      <img src="logo.jpg" alt="Southern Pros Logo" />
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Free Quote</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <img class="hero-logo" src="logo.jpg" alt="Southern Pros" />
+      <h1>Tennessee's <span>Trusted</span><br/>Lawn & Landscape Experts</h1>
+      <p>From routine mowing to full landscape transformations — Southern Pros delivers top-quality results with Southern pride and professionalism.</p>
+      <a class="btn-primary" href="#contact">Get a Free Quote</a>
+      <a class="btn-outline" href="#services">Our Services</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header">
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Our <span>Services</span></h2>
+        <div class="gold-bar"></div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌿</div>
+          <h3>Lawn Mowing & Maintenance</h3>
+          <p>Regular cuts, edging, and trimming to keep your lawn looking sharp week after week.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌱</div>
+          <h3>Landscaping Design</h3>
+          <p>Custom landscape designs that enhance curb appeal and transform outdoor spaces.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌳</div>
+          <h3>Tree & Shrub Trimming</h3>
+          <p>Expert pruning and shaping to keep trees and shrubs healthy and beautiful.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💧</div>
+          <h3>Irrigation & Drainage</h3>
+          <p>Sprinkler installation, repairs, and drainage solutions to protect your property.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🍂</div>
+          <h3>Leaf & Debris Cleanup</h3>
+          <p>Seasonal cleanups to keep your yard pristine from spring through winter.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪨</div>
+          <h3>Mulching & Bed Work</h3>
+          <p>Fresh mulch, edged beds, and planting services to complete any landscape look.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="container">
+      <div class="why-grid">
+        <div class="why-text">
+          <p class="section-label">Why Southern Pros</p>
+          <h2 class="section-title">Built on <span>Hard Work</span> &amp; Integrity</h2>
+          <div class="gold-bar"></div>
+          <p>We're a locally owned Tennessee business that treats every property like our own. No shortcuts, no upsells — just honest work done right the first time.</p>
+          <p>Our crew shows up on time, communicates clearly, and leaves your property looking better than when we arrived. That's the Southern Pros promise.</p>
+          <a class="btn-primary" href="#contact">Schedule Service</a>
+        </div>
+        <div class="why-stats">
+          <div class="stat-box">
+            <div class="num">500+</div>
+            <div class="label">Happy Clients</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">10+</div>
+            <div class="label">Years Experience</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">100%</div>
+            <div class="label">Satisfaction Goal</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">5★</div>
+            <div class="label">Avg. Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <p class="section-label">What Clients Say</p>
+      <h2 class="section-title">Real <span>Reviews</span></h2>
+      <div class="gold-bar"></div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Southern Pros completely transformed our backyard. They were professional, punctual, and the results were better than we imagined. Highly recommend!"</p>
+          <div class="testimonial-author">— Sarah M., Knoxville, TN</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Been using them for weekly mowing all summer. Lawn has never looked better. Great communication and fair pricing — won't go anywhere else."</p>
+          <div class="testimonial-author">— James R., Maryville, TN</div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"They cleaned up our overgrown lot and laid fresh sod in just two days. Incredible work ethic. True professionals who take pride in what they do."</p>
+          <div class="testimonial-author">— Linda T., Sevierville, TN</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / CTA -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Ready for a <span>Beautiful Yard?</span></h2>
+      <div class="gold-bar"></div>
+      <p>Contact us today for a free, no-obligation quote. We serve residential and commercial clients throughout East Tennessee.</p>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div class="ci-label">Call or Text</div>
+          <div class="ci-value"><a href="tel:+18005550000">(800) 555-0000</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">✉️</div>
+          <div class="ci-label">Email Us</div>
+          <div class="ci-value"><a href="mailto:info@southernprostn.com">info@southernprostn.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <div class="ci-label">Service Area</div>
+          <div class="ci-value">East Tennessee</div>
+        </div>
+      </div>
+
+      <div class="cta-buttons">
+        <a class="btn-primary" href="tel:+18005550000">Call Now</a>
+        <a class="btn-outline" href="mailto:info@southernprostn.com">Send a Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="logo.jpg" alt="Southern Pros" />
+    <p>&copy; 2026 <span>Southern Pros Lawn Care &amp; Landscaping</span>. All rights reserved. &nbsp;|&nbsp; East Tennessee</p>
+  </footer>
+
+</body>
+</html>
